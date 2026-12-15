@@ -1,5 +1,7 @@
 -- Added 15 December 2026. Prints the axioms of the main theorems of Erdos112/Quadratic/.
 -- Run with `lake env lean AxiomsQuadratic.lean` after `lake build`.
+module
+
 import Erdos112Quadratic
 open Erdos112
 #print axioms K63.k3_le_quad1'

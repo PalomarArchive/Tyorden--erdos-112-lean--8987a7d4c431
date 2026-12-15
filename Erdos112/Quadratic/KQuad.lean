@@ -1,8 +1,12 @@
 -- Provenance: written 2026-11-24 by claude-opus-5-5, orchestrating session of the research lab run
 -- for Tyler Orden. Tyler Orden did not write this file. It builds on Tyler's Lean project for
 -- 30 <= k(6,3) <= 32 (files Erdos112/*.lean, copied unchanged) and on LabLean/K73.lean.
--- Added to this repository on 15 December 2026 (folder Erdos112/Quadratic/); no text below was changed except module names in import lines.
-import Erdos112.Quadratic.K73
+-- Added to this repository on 15 December 2026 (folder Erdos112/Quadratic/); no text below was changed except module names in import lines and the module-system header (`module`, `public import`, `@[expose] public section`) that the Palomar registry requires.
+module
+
+public import Erdos112.Quadratic.K73
+
+@[expose] public section
 
 /-!
 # `k(n,3) ≤ n² - n + 2` for every `n ≥ 6`, from `k(6,3) ≤ 32` and `k(7,3) ≤ 44`

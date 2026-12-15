@@ -3,8 +3,12 @@
 -- 30 <= k(6,3) <= 32 (files Erdos112/*.lean, copied unchanged from the earlier package
 -- [folder name redacted]/inputs/lean/erdos112_lean_kernel/) and uses its definitions
 -- (Erdos112/Defs.lean) and lemmas (Erdos112/Basic.lean: degsum, count_a, noIndep_nonN, ...).
--- Added to this repository on 15 December 2026 (folder Erdos112/Quadratic/); no text below was changed except module names in import lines.
-import Erdos112.Main
+-- Added to this repository on 15 December 2026 (folder Erdos112/Quadratic/); no text below was changed except module names in import lines and the module-system header (`module`, `public import`, `@[expose] public section`) that the Palomar registry requires.
+module
+
+public import Erdos112.Main
+
+@[expose] public section
 
 /-!
 # `k(7,3) ≤ 44` from "no vertex of degree 8 on 31 vertices"

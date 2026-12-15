@@ -1,0 +1,215 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4 (https://github.com/mathlib-initiative/formalization.yaml)
+version: "v0.4"
+
+project:
+  name: "A conditional bound on the Erdős-Rado numbers: k(n,3) ≤ n² - n + 1 for n ≥ 6 from five finite statements about oriented graphs (Erdős Problem #112)"
+  description: >-
+    A Lean 4 deduction, conditional on five finite statements that Lean does not check.
+    Here k(n,3) is the Erdős-Rado number: the least k such that every oriented graph on k
+    vertices has n vertices with no arc between any two of them, or a transitive triangle
+    (vertices x, y, z with arcs x → y, y → z and x → z). Call an oriented graph free if it
+    has neither a transitive triangle nor 6 independent vertices, and let the degree of a
+    vertex be the number of vertices joined to it by an arc in either direction. The five
+    statements are: no free oriented graph on 31 vertices has a vertex of degree 8; none has
+    a vertex of degree 9; every free oriented graph on 31 vertices has a vertex of degree at
+    most 9; no free oriented graph on 30 vertices has a vertex of degree 7; none has a vertex
+    of degree 8. The compared theorem takes these five statements as explicit hypotheses and
+    concludes k(n,3) ≤ n(n-1) + 1 for every n ≥ 6. Lean checks the deduction: the degree
+    bounds that follow from k(5,3) ≤ 23 (proved in this repository), a counting argument in
+    the style of Ihringer, Rajendraprasad and Weinert (2021), whose unconditional bound is
+    k(n,3) ≤ n² - n + 3, and an induction on n. Lean does not check the five statements. They
+    come from SAT computations described in Section 4 of the author's note
+    (doi:10.5281/zenodo.25228578), whose solver proofs were checked by a checker written in
+    the same computation; the note is computer-assisted and not peer reviewed. Taken
+    together, the three statements on 31 vertices say that no free oriented graph on 31
+    vertices exists, that is k(6,3) ≤ 31; the two statements on 30 vertices have content
+    only if a free oriented graph on 30 vertices exists, which is open. The same files also
+    prove, from the first statement alone, k(n,3) ≤ n² - n + 2 for every n ≥ 6. The proof
+    uses only the axioms propext, Quot.sound and Classical.choice. Erdős Problem #112 remains
+    open.
+  authors:
+    - "Tyler Satchel Orden"
+  responsible_maintainers:
+    - "Tyler Satchel Orden"
+  license: "MIT"
+  # Extra keys (allowed by the standard): identifiers for the author and the repository.
+  author_orcid: "https://orcid.org/0009-0004-9205-7422"
+  repository_url: "https://github.com/Tyorden/erdos-112-lean"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C55", "05C20"]
+
+sources:
+  - title: "The oriented Ramsey numbers k(n,3) are at most n² - n + 1 for n ≥ 6"
+    authors:
+      - "Tyler Satchel Orden"
+    id: "https://doi.org/10.5281/zenodo.25228578"
+    type: "paper"
+    location: "Section 3 (the deduction from (H31) and (H30)); Section 4 (statements (C4) to (C8) and how they were computed); Section 5 (this Lean check)"
+    relationship: "formalizes"
+    note: >-
+      Note by the author of this formalization, deposited at Zenodo on 15 December 2026,
+      computer-assisted and not peer reviewed. The Lean theorem formalizes the deduction of
+      the note's Theorem 1 from its finite statements (C4) to (C8): (C6) is H2_ne8, (C7) is
+      H_ne9, (C8) is H_stage2, (C4) is H30_ne7, (C5) is H30_ne8. The note's Theorem 1 itself
+      also relies on the computations, which are not part of this formalization.
+    author_endorsement: "participated"
+  - title: "New bounds on the Ramsey number r(I_m, L_n)"
+    authors:
+      - "Ferdinand Ihringer"
+      - "Deepak Rajendraprasad"
+      - "Thilo Weinert"
+    id: "https://doi.org/10.1016/j.disc.2020.112268"
+    type: "paper"
+    location: "Proposition 3.4 (the counting step); k(n,3) ≤ n² - n + 3; k(4,3) = 15, k(5,3) = 23"
+    relationship: "background"
+    note: >-
+      Discrete Mathematics 344(3), 112268, 2021. The induction step of the Lean proof is the
+      counting argument of this paper, moved down by two. Its results are not cited by the
+      Lean proof: k(5,3) ≤ 23 is proved in this repository.
+    author_endorsement: "not-contacted"
+  - title: "New bounds on the Erdős-Rado number k(6,3)"
+    authors:
+      - "Tyler Satchel Orden"
+    id: "https://doi.org/10.5281/zenodo.24064870"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      The author's earlier paper (preprint aiXiv:2611.02312), whose definitions of oriented
+      graph, independent set, transitive triangle and k(n,3) are used here. Its Theorem 1,
+      30 ≤ k(6,3) ≤ 32, is proved in this repository with no hypothesis, and the bound
+      k(6,3) ≤ 32 and the step k(5,3) ≤ 23 are used by the present proof.
+    author_endorsement: "participated"
+  - title: "Erdős Problem #112"
+    id: "https://www.erdosproblems.com/112"
+    type: "web discussion"
+    relationship: "background"
+    note: >-
+      The problem page. The problem asks for k(n,m) in general. This project gives a
+      conditional upper bound on k(n,3) and does not solve the problem.
+  - title: "Announcements by others, December 2026 (unrefereed)"
+    type: "other"
+    relationship: "background"
+    note: >-
+      On 1 December 2026 the GitHub account MOAI-cloud announced 30 ≤ k(6,3) ≤ 31
+      (https://github.com/MOAI-cloud/Digraph-Ramsey-number) and Y. Shmalo announced
+      k(n,3) ≤ n² - n + 2 for every n ≥ 6 (doi:10.5281/zenodo.24729867). On 3 December 2026
+      S. Schubr announced that every vertex of a free oriented graph on 30 vertices has degree
+      9 or 10 (doi:10.5281/zenodo.24784731). These cover some of the five hypotheses and the
+      bound n² - n + 2. This formalization does not use them; the author's note gives the
+      dates and the account of what each states.
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.24237180"
+    relationship: "builds-on"
+    note: >-
+      The Lean proof of 30 ≤ k(6,3) ≤ 32 in this same repository (releases v1.0 and v1.1,
+      14 November 2026; files Erdos112/). The present theorem imports it and uses its
+      definitions and its kernel-checked bounds k(5,3) ≤ 23 and k(6,3) ≤ 32. Nothing in it
+      was changed except the module-system headers.
+
+status:
+  scope: >-
+    Formalized and proved: the conditional theorem Erdos112.K63.k3_le_quad1', which takes
+    five finite statements about oriented graphs on 31 and 30 vertices as hypotheses and
+    concludes k(n,3) ≤ n(n-1) + 1 for every n ≥ 6. Also proved in the same files, and not
+    compared: k(6,3) ≤ 31 and k(7,3) ≤ 43 from the same statements, and k(n,3) ≤ n² - n + 2
+    for n ≥ 6 and k(7,3) ≤ 44 from the first statement alone. Not formalized: the five
+    statements themselves, which come from SAT computations (Section 4 of the source note),
+    the hand arguments that reduce them to SAT instances, and the programs and solver proofs.
+    There is no sorry in the proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "Erdos112.K63.k3_le_quad1'"
+      file: "Erdos112/Quadratic/K63.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5 (claude-opus-5-5): the Lean files in Erdos112/Quadratic/, 24 and 25 November 2026; the module headers and registry files, 15 December 2026"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted, under the author's direction. Claude, a large language model made by
+        Anthropic, wrote the Lean files of Erdos112/Quadratic/ on one computer, where they
+        were built with Lean 4.35.0 and Mathlib v4.35.0. On a second computer they were read
+        as text, built again inside this repository on 15 December 2026, and their axioms
+        printed. The same model wrote the SAT computations behind the five hypotheses; those
+        are not part of this formalization.
+      cost:
+        wall_time: "the Lean files were written on 24 and 25 November 2026"
+        spend_usd: "subscription-based, not tracked"
+        hardware: "personal computers"
+      prompting_notes: >-
+        Prompt logs are not included. The task given to the model was to check in Lean the
+        deduction of the bound from the finite statements, with every statement that rests
+        on computation passed in as a named hypothesis.
+  spend_usd: "subscription-based, not tracked"
+  notes: >-
+    The deduction is the one in Section 3 of the author's note; the Lean code was written
+    and checked by Claude (Anthropic) under the author's direction, and the author is
+    responsible for the result. No AI system is an author. For this submission the four
+    files were moved to Lean's module system (a `module` header, `public import`, and
+    `@[expose] public section`), as were the files of Erdos112/, and Challenge.lean,
+    Solution.lean, comparator.json, tools/CompareStatements.lean and this file were added.
+    No definition, statement or proof was changed.
+
+fidelity:
+  divergences: >-
+    The note proves its Theorem 1 from two statements, (H31) no free oriented graph on 31
+    vertices, and (H30) every free oriented graph on 30 vertices has minimum degree at least
+    9. The Lean theorem instead takes the five statements (C4) to (C8) from which the note
+    derives (H31) and (H30), in degree form; the derivation (with k(5,3) ≤ 23) is checked in
+    Lean (K63.H31_of, K63.H30_ge9_of). (C8) is stated in the note as "no free oriented graph
+    on 31 vertices has every vertex of type (5,5)" and in Lean as "every such graph has a
+    vertex of degree at most 9"; since every degree is at most 10 and a vertex of degree 10
+    has type (5,5), the two agree, but that equivalence is not proved in Lean. Bounds are
+    proved in the relative form Bound n N (no vertex set of size N with no transitive
+    triangle and no independent n-set), and k3 is defined with sInf, so an upper bound is
+    proved by showing that N lies in the set.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (Anthropic), one read of the Lean files as text on 14 December 2026, in a session separate from the one that wrote them"
+  notes: >-
+    Not reviewed by a person. The AI read checked the statements and
+    hypotheses of the main theorems against their informal meaning, the absence of sorry,
+    added axioms and build-time code, and that the copy of Erdos112/ matched the author's
+    files. The source note is not peer reviewed, and no person has refereed the
+    computations behind the five hypotheses.
+
+alignment:
+  namespace: "Erdos112"
+  statements:
+    - source: "Theorem 1 of the note, k(n,3) ≤ n² - n + 1 for n ≥ 6, as deduced from (C4) to (C8)"
+      lean: "Erdos112.K63.k3_le_quad1'"
+      module: "Erdos112.Quadratic.K63"
+      status: "proved"
+      note: "Conditional: the five statements are hypotheses. The compared theorem; stated in Challenge.lean, reached through Solution.lean."
+    - source: "Statements (C6), (C7), (C8), (C4), (C5) of the note"
+      lean: "Erdos112.K73.H2_ne8, Erdos112.K63.H_ne9, Erdos112.K63.H_stage2, Erdos112.K63.H30_ne7, Erdos112.K63.H30_ne8"
+      module: "Erdos112.Quadratic.K73, Erdos112.Quadratic.K63"
+      status: "other"
+      note: "Definitions of the hypotheses (Prop-valued); not proved in Lean."
+    - source: "Proposition (base case k(7,3) ≤ 43) and Proposition (induction step) of Section 3"
+      lean: "Erdos112.KQuad1.bound_7_43, Erdos112.KQuad1.step1"
+      module: "Erdos112.Quadratic.KQuad1"
+      status: "proved"
+      note: "Both from the counting lemma Erdos112.KQuad.step_core."
+    - source: "Sections 1 and 2 of the earlier paper: oriented graph, independent set, transitive triangle, {I_n, L_3}-free, k(n,3)"
+      lean: "Erdos112.OGraph, Erdos112.OGraph.adj, Erdos112.OGraph.IsIndep, Erdos112.OGraph.HasTT, Erdos112.OGraph.Free, Erdos112.k3, Erdos112.K73.degree"
+      module: "Erdos112.Defs, Erdos112.Quadratic.K73"
+      status: "other"
+      note: "Definitions, repeated word for word in Challenge.lean."
+
+acknowledgements: >-
+  Lean 4 and Mathlib. The problem is recorded at erdosproblems.com and in the community
+  database teorth/erdosproblems.

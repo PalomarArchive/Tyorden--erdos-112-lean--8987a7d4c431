@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Erdos112.K63.k3_le_quad1'"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

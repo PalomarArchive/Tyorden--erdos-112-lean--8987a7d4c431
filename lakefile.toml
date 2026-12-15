@@ -1,6 +1,6 @@
 name = "erdos112"
 version = "0.1.0"
-defaultTargets = ["Erdos112", "Erdos112Quadratic"]
+defaultTargets = ["Erdos112", "Erdos112Quadratic", "Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -19,6 +19,14 @@ name = "Erdos112"
 # statements that Lean does not check (files in Erdos112/Quadratic/; see README.md).
 [[lean_lib]]
 name = "Erdos112Quadratic"
+
+# The registry pair named in comparator.json: the statement alone, with `sorry`, and the
+# module that connects it to the proof.
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
 
 # Stand-alone native runner of the two searches of Lemma 8.
 [[lean_exe]]
