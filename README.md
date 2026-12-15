@@ -58,6 +58,34 @@ lake env lean Axioms.lean
 - `docs/KERNEL_PROOF_NOTES.md`: how the kernel-only proof of Lemma 8 works (v1.1)
 - `docs/TECHNICAL_NOTES.md`: file-by-file map to the paper and where the Lean route differs from the paper (written for v1.0, which used `native_decide` for Lemma 8)
 - `docs/STATEMENT_AUDIT_2026-11-14.md`: a separate review that the Lean statement means what the paper says (made on v1.0; the definitions and theorem statements are unchanged in v1.1)
+- `Erdos112/Quadratic/`, `Erdos112Quadratic.lean`, `AxiomsQuadratic.lean`: a conditional deduction added 15 December 2026; see the section "Conditional bound" below
+
+## Conditional bound: k(n,3) ≤ n² - n + 1 for n ≥ 6, from five finite statements that Lean does not check
+
+Date: 15 December 2026. This section is about the files `Erdos112/Quadratic/` (modules `K73`, `KQuad`, `KQuad1`, `K63`), `Erdos112Quadratic.lean` and `AxiomsQuadratic.lean`, added on that date. They use the proof of 30 ≤ k(6,3) ≤ 32 above and do not change it.
+
+**What Lean checks.** Lean checks a deduction: k(n,3) ≤ n² - n + 1 for every n ≥ 6 follows from five finite statements that Lean does not check. In these statements a graph is an oriented graph with no transitive triangle and no 6 independent vertices, and the degree of a vertex is the number of vertices joined to it by an arc in either direction.
+
+1. `H2_ne8`: no such graph on 31 vertices has a vertex of degree 8.
+2. `H_ne9`: no such graph on 31 vertices has a vertex of degree 9.
+3. `H_stage2`: every such graph on 31 vertices has a vertex of degree at most 9.
+4. `H30_ne7`: no such graph on 30 vertices has a vertex of degree 7.
+5. `H30_ne8`: no such graph on 30 vertices has a vertex of degree 8.
+
+The main theorem takes the five statements as explicit hypotheses:
+
+```lean
+theorem Erdos112.K63.k3_le_quad1' (h8 : H2_ne8) (h9 : H_ne9) (hs : H_stage2)
+    (h7' : H30_ne7) (h8' : H30_ne8) (n : ℕ) (hn : 6 ≤ n) : k3 n ≤ n * (n - 1) + 1
+```
+
+From the same statements the files also prove k(7,3) ≤ 43 (`K63.k3_7_le_43'`) and, from the first three alone, k(6,3) ≤ 31 (`K63.k3_6_le_31`). From the first statement alone they prove k(n,3) ≤ n² - n + 2 for every n ≥ 6 (`KQuad.k3_le_quad_of_ne8`) and k(7,3) ≤ 44 (`K73.k3_7_le_44`). The proofs use the kernel-checked bounds k(5,3) ≤ 23 and k(6,3) ≤ 32 of this repository and its definitions in `Erdos112/Defs.lean`; the degree is defined in `Erdos112/Quadratic/K73.lean`. Taken together, the three statements on 31 vertices say that no such graph on 31 vertices exists. The two statements on 30 vertices say something only if such a graph on 30 vertices exists, and that is open. `lake env lean AxiomsQuadratic.lean` prints, for each of the five theorems named here, only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+**What Lean does not check.** Lean does not check any of the five statements. They come from computer searches: hand arguments reduce them to lists of small graphs and to SAT instances, and a SAT solver reports every instance unsatisfiable. The solver's proofs were checked by a proof checker written in the same computation, and no outside checker has been run on them. Part of the work, including statements 1 and 4, was repeated on a second computer with programs written separately. The searches, what was checked and by what means, and what was still running on 15 December 2026 are described in Section 4 of the note T. S. Orden, *The oriented Ramsey numbers k(n,3) are at most n² - n + 1 for n ≥ 6* (15 December 2026), https://doi.org/10.5281/zenodo.25228578. Section 3 of the note gives the deduction by hand and Section 5 describes this Lean check. The Zenodo record also holds the code and the records of the searches. Some of the five statements were announced by others on 1 and 3 December 2026, as were k(6,3) ≤ 31 and the bound n² - n + 2; the note gives the references.
+
+**Status.** The theorem is computer-assisted and has not been peer reviewed. It is proved in Lean only from five finite statements that Lean does not check, so it is not a Lean proof of the bound by itself. The four Lean files were written by an AI agent (Claude) for the author, as the comment at the top of each file says.
+
+Claude (Anthropic), a large language model, assisted this work under my direction: it wrote and checked the Lean code, ran the builds and reviewed the formal statement against the paper; the text is my own and I take full responsibility for it.
 
 ## How to cite
 

@@ -1,6 +1,6 @@
 name = "erdos112"
 version = "0.1.0"
-defaultTargets = ["Erdos112"]
+defaultTargets = ["Erdos112", "Erdos112Quadratic"]
 
 [[require]]
 name = "mathlib"
@@ -14,6 +14,11 @@ name = "Erdos112Search"
 
 [[lean_lib]]
 name = "Erdos112"
+
+# Added 15 December 2026: the deduction of k(n,3) <= n(n-1)+1 (n >= 6) from five finite
+# statements that Lean does not check (files in Erdos112/Quadratic/; see README.md).
+[[lean_lib]]
+name = "Erdos112Quadratic"
 
 # Stand-alone native runner of the two searches of Lemma 8.
 [[lean_exe]]
