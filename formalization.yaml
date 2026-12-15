@@ -128,7 +128,7 @@ status:
       file: "Erdos112/Quadratic/K63.lean"
       sorry_count: 0
       axioms: ["propext", "Quot.sound", "Classical.choice"]
-      comparator_config: "comparator.json"
+      comparator_config: "comparator-quadratic.json"
       literature_dependencies: []
 
 automation:
@@ -158,7 +158,7 @@ automation:
     responsible for the result. No AI system is an author. For this submission the four
     files were moved to Lean's module system (a `module` header, `public import`, and
     `@[expose] public section`), as were the files of Erdos112/, and Challenge.lean,
-    Solution.lean, comparator.json, tools/CompareStatements.lean and this file were added.
+    Solution.lean, comparator-quadratic.json, tools/CompareStatements.lean and this file were added.
     No definition, statement or proof was changed.
 
 fidelity:

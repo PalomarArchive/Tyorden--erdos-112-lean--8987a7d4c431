@@ -8,7 +8,7 @@ public import Mathlib
 # Challenge: `k(n,3) ≤ n² - n + 1` for every `n ≥ 6`, from five finite statements
 
 This file is the whole statement. It imports only Mathlib. The proof is in `Solution.lean`
-and the folders `Erdos112/` and `Erdos112/Quadratic/`; `comparator.json` names the one
+and the folders `Erdos112/` and `Erdos112/Quadratic/`; `comparator-quadratic.json` names the one
 compared theorem, `Erdos112.K63.k3_le_quad1'`.
 
 **This is a conditional theorem.** It does not prove the bound outright. It proves that five

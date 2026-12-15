@@ -20,7 +20,7 @@ name = "Erdos112"
 [[lean_lib]]
 name = "Erdos112Quadratic"
 
-# The registry pair named in comparator.json: the statement alone, with `sorry`, and the
+# The registry pair named in comparator-quadratic.json: the statement alone, with `sorry`, and the
 # module that connects it to the proof.
 [[lean_lib]]
 name = "Challenge"
